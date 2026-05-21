@@ -2,7 +2,9 @@
 import { SecHeaders } from './index.js'
 
 async function main() {
-const [cmd, target, ...rest] = process.argv.slice(2)
+const apiUrl = process.env.SECHEADERS_API || process.argv.find(a => a.startsWith('--api='))?.split('=')[1]
+const args = process.argv.slice(2).filter(a => !a.startsWith('--api'))
+const [cmd, target, ...rest] = args
 
 if (!cmd || !target) {
   console.log(`
@@ -27,7 +29,7 @@ Usage:
   process.exit(1)
 }
 
-const api = new SecHeaders()
+const api = new SecHeaders(apiUrl)
 
 try {
   switch (cmd) {

@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 import {
   SecHeaders
-} from "./chunk-C42HSY6G.mjs";
+} from "./chunk-N34XB4CF.mjs";
 
 // src/cli.ts
 async function main() {
-  const [cmd, target, ...rest] = process.argv.slice(2);
+  const apiUrl = process.env.SECHEADERS_API || process.argv.find((a) => a.startsWith("--api="))?.split("=")[1];
+  const args = process.argv.slice(2).filter((a) => !a.startsWith("--api"));
+  const [cmd, target, ...rest] = args;
   if (!cmd || !target) {
     console.log(`
 SecHeaders CLI \u2014 Web Security Toolkit
@@ -28,7 +30,7 @@ Usage:
   `);
     process.exit(1);
   }
-  const api = new SecHeaders();
+  const api = new SecHeaders(apiUrl);
   try {
     switch (cmd) {
       case "scan": {

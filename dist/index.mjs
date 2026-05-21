@@ -1,6 +1,6 @@
 import {
   SecHeaders
-} from "./chunk-C42HSY6G.mjs";
+} from "./chunk-N34XB4CF.mjs";
 export {
   SecHeaders
 };

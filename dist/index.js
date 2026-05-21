@@ -40,7 +40,8 @@ async function request(baseUrl, path, params) {
 
 // src/index.ts
 var SecHeaders = class {
-  constructor(baseUrl = "https://zxc-r1spclf9a-bitplugg.vercel.app") {
+  constructor(baseUrl = "http://localhost:3000") {
+    this.baseUrl = (process.env.SECHEADERS_API || baseUrl).replace(/\/+$/, "");
     this.baseUrl = baseUrl.replace(/\/+$/, "");
   }
   /** Scan HTTP security headers for a URL */

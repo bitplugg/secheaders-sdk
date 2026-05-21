@@ -37,7 +37,8 @@ import type {
 export class SecHeaders {
   private baseUrl: string
 
-  constructor(baseUrl = 'https://zxc-r1spclf9a-bitplugg.vercel.app') {
+  constructor(baseUrl = 'http://localhost:3000') {
+    this.baseUrl = (process.env.SECHEADERS_API || baseUrl).replace(/\/+$/, '')
     this.baseUrl = baseUrl.replace(/\/+$/, '')
   }
 

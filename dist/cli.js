@@ -17,7 +17,8 @@ async function request(baseUrl, path, params) {
 
 // src/index.ts
 var SecHeaders = class {
-  constructor(baseUrl = "https://zxc-r1spclf9a-bitplugg.vercel.app") {
+  constructor(baseUrl = "http://localhost:3000") {
+    this.baseUrl = (process.env.SECHEADERS_API || baseUrl).replace(/\/+$/, "");
     this.baseUrl = baseUrl.replace(/\/+$/, "");
   }
   /** Scan HTTP security headers for a URL */
@@ -160,7 +161,9 @@ var SecHeaders = class {
 
 // src/cli.ts
 async function main() {
-  const [cmd, target, ...rest] = process.argv.slice(2);
+  const apiUrl = process.env.SECHEADERS_API || process.argv.find((a) => a.startsWith("--api="))?.split("=")[1];
+  const args = process.argv.slice(2).filter((a) => !a.startsWith("--api"));
+  const [cmd, target, ...rest] = args;
   if (!cmd || !target) {
     console.log(`
 SecHeaders CLI \u2014 Web Security Toolkit
@@ -183,7 +186,7 @@ Usage:
   `);
     process.exit(1);
   }
-  const api = new SecHeaders();
+  const api = new SecHeaders(apiUrl);
   try {
     switch (cmd) {
       case "scan": {
