@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { SecHeaders } from './index.js'
 
+async function main() {
 const [cmd, target, ...rest] = process.argv.slice(2)
 
 if (!cmd || !target) {
@@ -119,3 +120,5 @@ try {
   console.error(`Error: ${err instanceof Error ? err.message : err}`)
   process.exit(1)
 }
+}
+main()

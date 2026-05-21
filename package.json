@@ -18,14 +18,27 @@
       "import": "./dist/cli.mjs"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsup src/index.ts src/cli.ts --format esm,cjs --dts",
     "prepublishOnly": "npm run build"
   },
-  "keywords": ["security", "headers", "hsts", "csp", "ssl", "tls", "dns", "cors", "scanner"],
+  "keywords": [
+    "security",
+    "headers",
+    "hsts",
+    "csp",
+    "ssl",
+    "tls",
+    "dns",
+    "cors",
+    "scanner"
+  ],
   "license": "MIT",
   "devDependencies": {
+    "@types/node": "^25.9.1",
     "tsup": "^8.0.0",
     "typescript": "^5.0.0"
   }
